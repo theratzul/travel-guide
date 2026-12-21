@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Guide Bogdan — Atlas Bizantin &amp; Jurnal de Călătorie</title>
+
+  <!-- Progressive Byzantine Fonts (cu fallback local Noto Serif Display & Noto Serif în /fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/byzantine.css" />
+</head>
+<body>
+  <div class="mosaic-strip"></div>
+
+  <!-- Imperial Byzantine Header -->
+  <header class="imperial-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="crest-frame">
+          <img src="/assets/byzantine-crest.png" alt="Blazon Bizantin Travel Guide Bogdan" />
+        </div>
+        <div class="brand-text">
+          <div class="christian-epigraph">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2V22M5 9H19" stroke="#E5BE5C" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M9 4.5H15M9 19.5H15M6.5 6.5V11.5M17.5 6.5V11.5" stroke="#E5BE5C" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+            <span>IN CRUCE SALUS · ATLAS &amp; JURNAL CREȘTIN</span>
+          </div>
+          <h1>Travel Guide Bogdan</h1>
+          <p>Harta lumii libere, bife de pelerinaj, impresii despre locuri, gastronomie și cronici video</p>
+        </div>
+      </div>
+
+      <div class="header-stats" aria-label="Statistici jurnal">
+        <div class="stat-medallion">
+          <span class="stat-val" id="stat-total">0</span>
+          <span class="stat-lbl">Bife Setate</span>
+        </div>
+        <div class="stat-medallion">
+          <span class="stat-val" id="stat-checked">0</span>
+          <span class="stat-lbl">Vizitate ✓</span>
+        </div>
+        <div class="stat-medallion">
+          <span class="stat-val" id="stat-photos">0</span>
+          <span class="stat-lbl">Cu Poze</span>
+        </div>
+        <div class="stat-medallion">
+          <span class="stat-val" id="stat-videos">0</span>
+          <span class="stat-lbl">Clipuri YT</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Byzantine Navigation -->
+  <nav class="byzantine-nav" aria-label="Secțiuni aplicație">
+    <div class="nav-inner">
+      <button type="button" class="nav-tab active" data-view="map">
+        <span>✠ Hartă Lumii &amp; Bife</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="journal">
+        <span>📜 Poze &amp; Comentarii</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="videos">
+        <span>▶ Clipuri YouTube</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="itinerarii">
+        <span>🧭 Itinerarii</span>
+        <span class="nav-badge">În dezvoltare</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="rugaciuni">
+        <span>🕯 Sinaxar &amp; Rugăciuni</span>
+        <span class="nav-badge">În dezvoltare</span>
+      </button>
+      <button type="button" class="nav-tab" data-view="gastronomie">
+        <span>🍷 Rețetar &amp; Buget</span>
+        <span class="nav-badge">În dezvoltare</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW 1: OPEN WORLD MAP & BIFE ==================== -->
+    <section id="view-map" class="view-section active">
+      <div class="section-crown">
+        <div>
+          <h2>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="#4B1424" stroke-width="1.8"/>
+              <path d="M12 2.5V21.5M2.5 12H21.5" stroke="#C89B32" stroke-width="1.5"/>
+              <circle cx="12" cy="12" r="3" fill="#4B1424"/>
+            </svg>
+            Harta Lumii Open &amp; Bife de Călătorie
+          </h2>
+          <p class="drop-cap">
+            Explorează harta liberă a lumii (OpenStreetMap &amp; Atlas Bizantin, fără steaguri ascunse), pune bife oriunde pe glob și atașează poze cu comentarii despre mâncare și locuri.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-gold" id="toggle-place-mode-btn">
+            ✠ Pune Bifă pe Hartă
+          </button>
+          <button type="button" class="btn-imperial" id="open-add-pin-btn">
+            + Adaugă Bifă Manual
+          </button>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Map Container -->
+        <div class="byzantine-frame">
+          <div class="map-toolbar">
+            <div class="map-search-group">
+              <input
+                type="text"
+                id="map-search-input"
+                placeholder="Caută oraș, mănăstire sau bifă (ex: Atena, Putna, Roma)..."
+                aria-label="Caută locație pe hartă"
+              />
+              <button type="button" class="btn-gold btn-sm" id="map-search-btn">Caută</button>
+            </div>
+            <div class="map-actions-group">
+              <label for="map-layer-select" style="font-size:0.8rem; color:#f4e6c7;">Hartă:</label>
+              <select id="map-layer-select" class="map-layer-select" aria-label="Selectează tipul hărții open">
+                <option value="osm">OpenStreetMap Standard</option>
+                <option value="voyager">Carto Voyager (Cald)</option>
+                <option value="topo">OpenTopoMap (Relief)</option>
+                <option value="byzantine">Atlas Bizantin (Offline)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="map-quick-jumps">
+            <span class="lbl">Zbor rapid:</span>
+            <button type="button" class="jump-pill" data-lat="47.8662" data-lng="25.5966" data-zoom="8">Putna / Bucovina</button>
+            <button type="button" class="jump-pill" data-lat="44.4268" data-lng="26.1025" data-zoom="7">București</button>
+            <button type="button" class="jump-pill" data-lat="40.1578" data-lng="24.3267" data-zoom="9">Muntele Athos</button>
+            <button type="button" class="jump-pill" data-lat="39.7217" data-lng="21.6306" data-zoom="9">Meteora</button>
+            <button type="button" class="jump-pill" data-lat="41.0086" data-lng="28.9802" data-zoom="9">Constantinopol</button>
+            <button type="button" class="jump-pill" data-lat="31.7785" data-lng="35.2296" data-zoom="9">Ierusalim</button>
+            <button type="button" class="jump-pill" data-lat="41.9028" data-lng="12.4964" data-zoom="8">Roma</button>
+            <button type="button" class="jump-pill" data-reset="true">Toată Lumea</button>
+          </div>
+
+          <div class="world-map-stage" id="map-stage" role="region" aria-label="Hartă interactivă a lumii">
+            <div class="map-base-layer" id="map-base-layer"></div>
+            <div class="map-tile-layer" id="map-tile-layer"></div>
+            <div class="map-marker-layer" id="map-marker-layer"></div>
+
+            <!-- Byzantine Compass Rose Ornament -->
+            <svg class="map-compass-ornament" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="44" fill="rgba(51, 12, 24, 0.72)" stroke="#E5BE5C" stroke-width="2"/>
+              <circle cx="50" cy="50" r="36" fill="none" stroke="#E5BE5C" stroke-width="1" stroke-dasharray="3 3"/>
+              <polygon points="50,10 56,44 50,50 44,44" fill="#E5BE5C"/>
+              <polygon points="50,90 56,56 50,50 44,56" fill="#B88A28"/>
+              <polygon points="10,50 44,44 50,50 44,56" fill="#B88A28"/>
+              <polygon points="90,50 56,44 50,50 56,56" fill="#E5BE5C"/>
+              <circle cx="50" cy="50" r="5" fill="#4B1424" stroke="#FFF4D6" stroke-width="1.5"/>
+              <text x="50" y="22" text-anchor="middle" fill="#FFF4D6" font-size="8" font-family="serif" font-weight="bold">N</text>
+            </svg>
+
+            <div class="map-controls-floating">
+              <button type="button" class="map-ctrl-btn" id="zoom-in-btn" title="Apropie (+)">+</button>
+              <button type="button" class="map-ctrl-btn" id="zoom-out-btn" title="Depărtează (−)">−</button>
+              <button type="button" class="map-ctrl-btn" id="reset-world-btn" title="Vedere globală">🌍</button>
+            </div>
+
+            <div class="map-placement-banner" id="placement-banner">
+              <span>✠ Dă click oriunde pe hartă pentru a seta o bifă</span>
+              <button type="button" class="btn-outline btn-sm" id="cancel-place-mode-btn">Anulează</button>
+            </div>
+
+            <div class="map-popover" id="map-popover" role="dialog" aria-labelledby="popover-title">
+              <div class="map-popover-head">
+                <h4 id="popover-title">Locație</h4>
+                <button type="button" class="popover-close" id="popover-close-btn" aria-label="Închide">✕</button>
+              </div>
+              <div class="map-popover-body" id="popover-body"></div>
+            </div>
+
+            <div class="map-coords-readout" id="map-coords">41.5000°, 20.0000°</div>
+            <div class="map-attribution-bar" id="map-attribution"></div>
+          </div>
+        </div>
+
+        <!-- Checklist / Bife Sidebar -->
+        <aside class="byzantine-frame bife-panel" aria-label="Lista de bife">
+          <div class="bife-panel-header">
+            <h3>✠ Bifele Mele Setate</h3>
+            <span id="bife-count-label" style="font-size:0.82rem; color:#e5be5c;">0 locuri</span>
+          </div>
+          <div class="bife-filters" id="bife-filters">
+            <button type="button" class="filter-chip active" data-filter="all">Toate</button>
+            <button type="button" class="filter-chip" data-filter="checked">Bifate ✓</button>
+            <button type="button" class="filter-chip" data-filter="pending">De vizitat</button>
+            <button type="button" class="filter-chip" data-filter="food">Cu mâncare</button>
+            <button type="button" class="filter-chip" data-filter="places">Locuri</button>
+          </div>
+          <div class="bife-list" id="bife-list"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: GALERIE FOTO & COMENTARII ==================== -->
+    <section id="view-journal" class="view-section">
+      <div class="section-crown">
+        <div>
+          <h2>📜 Galerie Foto, Mâncare &amp; Locuri Binecuvântate</h2>
+          <p class="drop-cap">
+            Fiecare bifă setată pe hartă își păstrează aici fotografia, statusul vizitei și comentariile separate pentru locuri și preparate culinare.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input
+            type="text"
+            id="journal-search-input"
+            placeholder="Filtrează după nume, mâncare sau loc..."
+            style="padding:8px 12px; border-radius:8px; border:1px solid #8c6514; background:#fffdf7;"
+          />
+          <select id="journal-filter-select" style="padding:8px 10px; border-radius:8px; border:1px solid #8c6514; background:#fffdf7;">
+            <option value="all">Toate bifele</option>
+            <option value="checked">Doar bifate ✓</option>
+            <option value="pending">De vizitat</option>
+            <option value="with-photo">Cu fotografie</option>
+          </select>
+          <button type="button" class="btn-imperial" id="journal-add-btn">+ Adaugă Bifă &amp; Poză</button>
+        </div>
+      </div>
+
+      <div class="journal-grid" id="journal-grid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: CLIPURI YOUTUBE ==================== -->
+    <section id="view-videos" class="view-section">
+      <div class="section-crown">
+        <div>
+          <h2>▶ Cronici Video &amp; Clipuri YouTube</h2>
+          <p class="drop-cap">
+            Adaugă vloguri de călătorie, ghiduri gastronomice sau documentare creștine din locurile pe care le explorezi sau le pregătești pe hartă.
+          </p>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label for="video-filter-select" style="font-family:var(--font-heading); font-size:0.82rem; font-weight:700; color:var(--porphyry);">Filtru:</label>
+          <select id="video-filter-select" style="padding:8px 10px; border-radius:8px; border:1px solid #8c6514; background:#fffdf7;">
+            <option value="all">Toate clipurile</option>
+            <option value="Locuri">Locuri</option>
+            <option value="Mâncare">Mâncare</option>
+            <option value="Pelerinaj">Pelerinaj</option>
+            <option value="Istorie Bizantină">Istorie Bizantină</option>
+            <option value="watched">Vizionate ✓</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="youtube-layout">
+        <form class="byzantine-form-card" id="video-form">
+          <h3>✠ Adaugă Clip YouTube</h3>
+          <div class="field-group">
+            <label for="video-url-input">Link YouTube sau ID Video *</label>
+            <input
+              type="text"
+              id="video-url-input"
+              required
+              placeholder="https://www.youtube.com/watch?v=... sau https://youtu.be/..."
+            />
+          </div>
+          <div class="field-group">
+            <label for="video-title-input">Titlu Clip</label>
+            <input type="text" id="video-title-input" placeholder="Ex: Mănăstirile din Meteora &amp; bucătăria grecească" />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="video-category-input">Categorie</label>
+              <select id="video-category-input">
+                <option value="Locuri">Locuri</option>
+                <option value="Mâncare">Mâncare</option>
+                <option value="Pelerinaj">Pelerinaj</option>
+                <option value="Istorie Bizantină">Istorie Bizantină</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="video-location-input">Locație asociată</label>
+              <input type="text" id="video-location-input" placeholder="Ex: Bucovina, Athos..." />
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="video-notes-input">Note personale / Reper minut</label>
+            <textarea id="video-notes-input" placeholder="Ce preparate sau locuri merită reținute din acest clip..."></textarea>
+          </div>
+          <button type="submit" class="btn-imperial" style="width:100%;">+ Salvează Clip YouTube</button>
+        </form>
+
+        <div class="video-grid" id="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4 (WIP 1): ITINERARII ==================== -->
+    <section id="view-itinerarii" class="view-section">
+      <div class="section-crown">
+        <div>
+          <h2>🧭 Itinerarii &amp; Rute de Pelerinaj <span class="nav-badge">În Dezvoltare</span></h2>
+          <p class="drop-cap">
+            Modul în lucru pentru organizarea cronologică a etapelor de drum pornind direct de la bifele tale de pe harta lumii.
+          </p>
+        </div>
+      </div>
+
+      <div class="wip-grid">
+        <article class="wip-card">
+          <div class="wip-seal">✠ Atelier Bizantin · Progres 42%</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display); color:var(--porphyry);">Planificator Rute Sacre &amp; Culturale</h3>
+          <p style="margin:0; color:var(--ink-muted);">
+            Această secțiune va uni automat bifele selectate de pe hartă într-un traseu optimizat cu zile, distanțe și opriri culinare.
+          </p>
+          <div class="wip-progress-track"><div class="wip-progress-fill" style="width:42%;"></div></div>
+          <ul class="wip-feature-list">
+            <li>Conectare directă cu coordonatele din <strong>Harta Lumii</strong></li>
+            <li>Generare traseu rutier / pietonal pe zile de pelerinaj</li>
+            <li>Export tip carte bizantină cu poze și comentarii</li>
+          </ul>
+        </article>
+
+        <article class="wip-card">
+          <div class="wip-seal">Previzualizare Dinamică din Bifele Tale</div>
+          <h3 style="margin:0 0 8px; font-family:var(--font-heading); color:var(--porphyry);">Etape propuse din locațiile curente</h3>
+          <div id="itinerarii-dynamic-preview" class="wip-preview-box"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5 (WIP 2): SINAXAR & RUGĂCIUNI ==================== -->
+    <section id="view-rugaciuni" class="view-section">
+      <div class="section-crown">
+        <div>
+          <h2>🕯 Sinaxar &amp; Rugăciuni de Călătorie <span class="nav-badge">În Dezvoltare</span></h2>
+          <p class="drop-cap">
+            Spațiu de reculegere în lucru: rugăciuni înainte de plecarea la drum, hramuri ale mănăstirilor și însemnări duhovnicești.
+          </p>
+        </div>
+      </div>
+
+      <div class="wip-grid">
+        <article class="wip-card">
+          <div class="wip-seal">✠ Atelier Bizantin · Progres 30%</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display); color:var(--porphyry);">Calendar &amp; Îndreptar de Drum</h3>
+          <p style="margin:0; color:var(--ink-muted);">
+            Secțiunea va integra hramurile lăcașurilor salvate și un jurnal intim al binefacerilor întâlnite pe parcurs.
+          </p>
+          <div class="wip-progress-track"><div class="wip-progress-fill" style="width:30%;"></div></div>
+          <ul class="wip-feature-list">
+            <li>Rugăciunea călătorului și psalmi de ocrotire</li>
+            <li>Memento pentru hramurile mănăstirilor bifate</li>
+            <li>Cronologie cu gânduri și recunoștință</li>
+          </ul>
+        </article>
+
+        <article class="wip-card">
+          <div class="wip-seal">Fragment de Previzualizare</div>
+          <h3 style="margin:0 0 8px; font-family:var(--font-heading); color:var(--porphyry);">Rugăciune înainte de călătorie</h3>
+          <div class="wip-preview-box" id="rugaciuni-prayer-card">
+            <p style="margin:0; font-style:italic; color:var(--ink);">
+              „Doamne Iisuse Hristoase, Dumnezeul nostru, Cel ce ești Calea, Adevărul și Viața, călătorește împreună cu robul Tău Bogdan în toată calea aceasta, izbăvește-l de toată primejdia și întoarce-l cu pace și cu mulțumire la casa sa.”
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6 (WIP 3): REȚETAR & BUGET ==================== -->
+    <section id="view-gastronomie" class="view-section">
+      <div class="section-crown">
+        <div>
+          <h2>🍷 Rețetar Mănăstiresc &amp; Buget <span class="nav-badge">În Dezvoltare</span></h2>
+          <p class="drop-cap">
+            Secțiune în lucru dedicată preparatelor gustate în călătorii, taverne și trapeze, alături de evidența cheltuielilor pe etape.
+          </p>
+        </div>
+      </div>
+
+      <div class="wip-grid">
+        <article class="wip-card">
+          <div class="wip-seal">✠ Atelier Bizantin · Progres 24%</div>
+          <h3 style="margin:0 0 6px; font-family:var(--font-display); color:var(--porphyry);">Cronică Gastronomică &amp; Cheltuieli</h3>
+          <p style="margin:0; color:var(--ink-muted);">
+            Va extrage automat toate preparatele lăudate în bifele de pe hartă într-un catalog culinar pe regiuni și un planificator de buget.
+          </p>
+          <div class="wip-progress-track"><div class="wip-progress-fill" style="width:24%;"></div></div>
+          <ul class="wip-feature-list">
+            <li>Catalog de rețete și preparate locale pe țări</li>
+            <li>Listă de restaurante, cafenele și trapeze recomandate</li>
+            <li>Calcul buget estimat pentru transport, cazare și mese</li>
+          </ul>
+        </article>
+
+        <article class="wip-card">
+          <div class="wip-seal">Extrase Live din Comentariile Tale</div>
+          <h3 style="margin:0 0 8px; font-family:var(--font-heading); color:var(--porphyry);">Note de Mâncare colectate până acum</h3>
+          <div id="gastronomie-dynamic-preview" class="wip-preview-box"></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="mosaic-strip thin"></div>
+  <footer class="imperial-footer">
+    ✠ Travel Guide Bogdan · Doamne, binecuvântează călătoriile noastre · Atlas Open fără steaguri ascunse ✠
+  </footer>
+
+  <!-- ==================== MODAL ADD / EDIT BIFA ==================== -->
+  <div class="modal-backdrop" id="pin-modal" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="pin-modal-title">✠ Adaugă Bifă Nouă</h3>
+        <button type="button" class="popover-close" id="pin-modal-close" aria-label="Închide fereastra">✕</button>
+      </div>
+      <div class="modal-body">
+        <form id="pin-form">
+          <input type="hidden" id="pin-id-input" />
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="pin-title-input">Nume Loc / Destinație *</label>
+              <input type="text" id="pin-title-input" required placeholder="Ex: Mănăstirea Voroneț" />
+            </div>
+            <div class="field-group">
+              <label for="pin-country-input">Țară / Regiune</label>
+              <input type="text" id="pin-country-input" placeholder="Ex: România, Bucovina" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="pin-lat-input">Latitudine *</label>
+              <input type="number" id="pin-lat-input" step="0.000001" required placeholder="47.5171" />
+            </div>
+            <div class="field-group">
+              <label for="pin-lng-input">Longitudine *</label>
+              <input type="number" id="pin-lng-input" step="0.000001" required placeholder="25.8644" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer; font-family:var(--font-heading); font-weight:700; color:var(--porphyry);">
+              <input type="checkbox" id="pin-checked-input" class="bifa-checkbox" checked />
+              <span>Bifat (Loc vizitat ✓)</span>
+            </label>
+            <button type="button" class="btn-outline btn-sm" id="pin-pick-map-btn">🎯 Alege punctul de pe hartă</button>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="pin-category-input">Focus Bifă</label>
+              <select id="pin-category-input">
+                <option value="ambele">Locuri &amp; Mâncare</option>
+                <option value="locuri">Locuri &amp; Obiective</option>
+                <option value="mancare">Mâncare &amp; Gastronomie</option>
+                <option value="pelerinaj">Pelerinaj / Mănăstire</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="pin-rating-input">Evaluare</label>
+              <select id="pin-rating-input">
+                <option value="5">★★★★★ (5 / 5)</option>
+                <option value="4">★★★★☆ (4 / 5)</option>
+                <option value="3">★★★☆☆ (3 / 5)</option>
+                <option value="2">★★☆☆☆ (2 / 5)</option>
+                <option value="1">★☆☆☆☆ (1 / 5)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="pin-date-input">Data vizitei (opțional)</label>
+            <input type="date" id="pin-date-input" />
+          </div>
+
+          <div class="field-group">
+            <label>Fotografie (încarcă fișier sau pune link imagine)</label>
+            <div class="upload-dropzone" id="upload-dropzone">
+              <input type="file" id="pin-photo-file" accept="image/*" style="max-width:100%;" />
+              <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:4px;">Poza se salvează local în proiect (sau introdu URL mai jos)</div>
+              <img id="pin-photo-preview" class="upload-preview" alt="Previzualizare poză" style="display:none;" />
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <input type="text" id="pin-photo-url" placeholder="URL imagine (opțional, ex: https://... sau /uploads/...)" />
+              <button type="button" class="btn-outline btn-sm" id="pin-clear-photo-btn">Șterge poza</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="pin-place-comment">Comentarii despre Loc / Obiective</label>
+            <textarea id="pin-place-comment" placeholder="Arhitectură, atmosferă, priveliști, sfaturi de acces..."></textarea>
+          </div>
+
+          <div class="field-group">
+            <label for="pin-food-comment">Comentarii despre Mâncare / Restaurante</label>
+            <textarea id="pin-food-comment" placeholder="Preparate gustate, taverne bune, recomandări culinare..."></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+            <button type="button" class="btn-outline" id="pin-cancel-btn">Anulează</button>
+            <button type="submit" class="btn-imperial">✠ Salvează Bifa</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX POZĂ ==================== -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Vizualizare fotografie">
+    <div style="text-align:center; position:relative;">
+      <button
+        type="button"
+        class="popover-close"
+        id="lightbox-close"
+        aria-label="Închide poza"
+        style="position:absolute; top:-14px; right:-14px; background:var(--porphyry); width:34px; height:34px; font-size:1rem;"
+      >✕</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <div id="lightbox-caption" style="color:#fff4d6; margin-top:10px; font-family:var(--font-heading);"></div>
+    </div>
+  </div>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
+

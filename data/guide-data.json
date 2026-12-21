@@ -1,0 +1,112 @@
+{
+  "profile": {
+    "title": "Travel Guide Bogdan",
+    "subtitle": "Harta Pelerinului & Jurnal Culinar Bizantin",
+    "motto": "In cruce salus — Călătorii, locuri binecuvântate și gusturi autentice"
+  },
+  "pins": [
+    {
+      "id": "pin-putna",
+      "title": "Mănăstirea Putna & Bucovina",
+      "country": "România",
+      "lat": 47.8662,
+      "lng": 25.5966,
+      "checked": true,
+      "category": "ambele",
+      "placeComment": "Inima spirituală a Moldovei lui Ștefan cel Mare. Atmosferă de liniște deplină, ziduri de piatră și muzeu cu broderii liturgice bizantine.",
+      "foodComment": "Păstrăv afumat în cobză de brad, ciorbă rădăuțeană autentică și poale-n brâu calde cu brânză dulce.",
+      "photoUrl": "/assets/sample-bucovina.jpg",
+      "rating": 5,
+      "visitedDate": "2026-08-15",
+      "createdAt": "2026-08-15T10:00:00Z",
+      "updatedAt": "2026-08-15T10:00:00Z"
+    },
+    {
+      "id": "pin-meteora",
+      "title": "Sfânta Meteora",
+      "country": "Grecia",
+      "lat": 39.7217,
+      "lng": 21.6306,
+      "checked": true,
+      "category": "ambele",
+      "placeComment": "Mănăstiri suspendate între cer și pământ pe stâncile Tesaliei. Apusul de pe terasa Marelui Meteor îți taie răsuflarea.",
+      "foodComment": "Miel gătit lent la cuptor cu lămâie și oregano în Kalambaka, pâine coaptă pe vatră și brânză feta cu ulei de măsline.",
+      "photoUrl": "/assets/sample-meteora.jpg",
+      "rating": 5,
+      "visitedDate": "2026-09-10",
+      "createdAt": "2026-09-10T14:30:00Z",
+      "updatedAt": "2026-09-10T14:30:00Z"
+    },
+    {
+      "id": "pin-constantinopol",
+      "title": "Constantinopol — Sfânta Sofia",
+      "country": "Turcia",
+      "lat": 41.0086,
+      "lng": 28.9802,
+      "checked": false,
+      "category": "ambele",
+      "placeComment": "Bifă de pus în jurnal: cupola Sfintei Sofia, mozaicurile bizantine de aur, Biserica Chora și zidurile lui Teodosie.",
+      "foodComment": "De încercat: pește proaspăt la grătar lângă Bosfor, meze cu rodie și baclava cu fistic de Antep.",
+      "photoUrl": "/assets/sample-constantinopol.jpg",
+      "rating": 5,
+      "visitedDate": "",
+      "createdAt": "2026-10-01T09:00:00Z",
+      "updatedAt": "2026-10-01T09:00:00Z"
+    },
+    {
+      "id": "pin-ierusalim",
+      "title": "Cetatea Sfântă a Ierusalimului",
+      "country": "Israel",
+      "lat": 31.7785,
+      "lng": 35.2296,
+      "checked": false,
+      "category": "locuri",
+      "placeComment": "Pelerinaj visat: Biserica Sfântului Mormânt, Muntele Măslinilor, Grădina Ghetsimani și aleile de piatră ale Cetății Vechi.",
+      "foodComment": "De gustat: lipii calde cu za'atar, humus cremos, falafel proaspăt și rodii dulci din piața veche.",
+      "photoUrl": "",
+      "rating": 5,
+      "visitedDate": "",
+      "createdAt": "2026-10-05T11:00:00Z",
+      "updatedAt": "2026-10-05T11:00:00Z"
+    }
+  ],
+  "videos": [],
+  "upcomingSections": [
+    {
+      "id": "sec-itinerarii",
+      "title": "Itinerarii & Rute de Pelerinaj",
+      "status": "În Dezvoltare",
+      "progress": 42,
+      "summary": "Planificator cronologic pe zile, conectat direct cu bifele de pe hartă și distanțele între mănăstiri și cetăți istorice.",
+      "plannedFeatures": [
+        "Trasee multi-etapă desenate pe harta lumii",
+        "Export PDF iluminat tip jurnal de călătorie",
+        "Alocare automată pe zile și obiective bifate"
+      ]
+    },
+    {
+      "id": "sec-rugaciuni",
+      "title": "Sinaxar & Rugăciuni de Călătorie",
+      "status": "În Dezvoltare",
+      "progress": 30,
+      "summary": "Colecție digitală cu rugăciunea călătorului, acatiste, calendar ortodox al hramurilor și note personale de suflet.",
+      "plannedFeatures": [
+        "Rugăciune înainte de plecarea la drum",
+        "Calendar cu hramurile mănăstirilor salvate",
+        "Jurnal de recunoștință legat de fiecare loc"
+      ]
+    },
+    {
+      "id": "sec-gastronomie",
+      "title": "Rețetar Mănăstiresc & Buget",
+      "status": "În Dezvoltare",
+      "progress": 24,
+      "summary": "Catalog dedicat rețetelor tradiționale culese din călătorii, recomandări de taverne și evidență simplă a cheltuielilor.",
+      "plannedFeatures": [
+        "Colecție separată cu preparate și ingrediente",
+        "Galerie filtrabilă exclusiv pe fotografii culinare",
+        "Estimator de buget pe țară și categorii"
+      ]
+    }
+  ]
+}
